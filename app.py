@@ -31,21 +31,19 @@ gender = {'Male': True,'Female':False}
 if st.button("Predict"):
     df = pd.DataFrame({
         'Cough_symptoms':[Cough_symptoms],
-        'Fever': [Fever],
-        'Sore_throat': [Sore_throat],
-        'Shortness_of_breath': [Shortness_of_breath],
-        'Headache': [Headache],
-        'Age_60_above': [Age_60_above],
-        'Sex':[Sex],
+        'Fever':[Fever],
+        'Sore_throat':[Sore_throat],
+        'Shortness_of_breath':[Shortness_of_breath],
+        'Age_60_above':[Age_60_above],
+        'Sex':[gender[Sex]],
+        'Headache':[Headache],
         'Known_contact':[Known_contact]
-    
-})
-    
-st.dataframe(df)
-result = load_model.predict(df)
-if int(result.tolist()[0]) == 1:
-    st.write("Sorry you have Covid Positive!")
-else:
-    st.write("Wow you have Covid Negative")
-    st.balloons()
+    })
+    st.dataframe(df)
+    result = load_model.predict(df)
+    if int(result.tolist()[0]) == 1:
+        st.write("Sorry you have Covid Positive!")
+    else:
+        st.write("Wow you have Covid Negative")
+        st.balloons()
 
